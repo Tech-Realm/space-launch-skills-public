@@ -1,0 +1,35 @@
+name: launch-film
+version: 1.0.0
+category: build
+summary: Plan and build a 45-75 s product launch film in HyperFrames (HTML to video) with the structure proven by Cursor/Raycast/Cowork launches: hook, thesis card, real-UI feature beats with slow push-ins, payoff card, mono end cards. Starter passes hyperframes check with zero findings.
+needs:
+  env: []
+  tools: [node>=22, ffmpeg, npx hyperframes@0.10.10, chromium (installed by hyperframes)]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: Our own composition, spec and synthesized placeholder audio. refs/ are links to public launch films for analysis only.
+public_candidate: true
+status: tested
+routes:
+  - id: hyperframes-local
+    cost: local
+    run: cd code/film && npx -y hyperframes@0.10.10 render --quality looks --output renders/launch-16x9.mp4
+    needs: {tools: [node, ffmpeg, npx]}
+    note: "HyperFrames local render first (free). Stills/assets: Codex image_gen via ~/gen-image.sh on the ChatGPT plan before any paid API"
+  - id: codex-stills
+    cost: subscription
+    run: ~/gen-image.sh "prompt" code/film/assets/still.png
+    needs: {tools: [codex]}
+    note: "only for generated stills or backdrops; real UI footage is always recorded, never generated"
+level: L2
+outcome_id: "launch-film"
+outcome: "Plan and build a 45-75 s product launch film in HyperFrames (HTML to video) with the structure proven by Cursor/Raycast/Cowork launches: hook, thesis card, real-UI feature beats with slow push-ins, payoff card, mono end cards. Starter passes hyperframes check with zero findings."
+inputs: "see spec/SPEC.md Steps"
+tools: "node>=22, ffmpeg, npx hyperframes@0.10.10, chromium (installed by hyperframes)"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "outcome/results.json"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: hyperframes-local
+authored_by: agent:content

@@ -1,0 +1,6 @@
+# Orbit
+
+> Orbit turns merged pull requests into release notes, an in-app changelog and launch post drafts. Beta 1.0, free for teams up to 5.
+
+## Docs
+- [Orbit in brief](https://example.com/index.md): status, install, what works today and what does not

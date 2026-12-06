@@ -1,0 +1,30 @@
+name: launch-day-checklist
+version: 1.0.0
+category: build
+summary: Go-live runbook for a site or app launch: pre-flight, deploy with a recorded rollback commit, automated verification of every launch URL, content types, SEO/OG and agent-readable files, then announce. Includes a verifier script that runs against a local folder or production.
+needs:
+  env: []
+  tools: [python3, git, sh]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: Our own runbook and code, distilled from our launch notes.
+public_candidate: true
+status: tested
+routes:
+  - id: manual
+    cost: local
+    run: sh code/launch_day.sh https://example.com
+    needs: {tools: [python3, git]}
+    note: "follow spec/SPEC.md; the script verifies production after deploy"
+level: L2
+outcome_id: "launch-day-checklist"
+outcome: "Go-live runbook for a site or app launch: pre-flight, deploy with a recorded rollback commit, automated verification of every launch URL, content types, SEO/OG and agent-readable files, then announce. Includes a verifier script that runs against a local folder or production."
+inputs: "see spec/SPEC.md Steps"
+tools: "python3, git, sh"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "outcome/results.json"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: manual
+authored_by: agent:content

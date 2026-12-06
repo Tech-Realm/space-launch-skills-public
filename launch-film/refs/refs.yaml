@@ -1,0 +1,19 @@
+# Public references (YouTube launch films analysed in internal note logicpacks-launch-video-research, 2026-10-31).
+# Rights: linked for analysis only; never re-upload or cut footage from them.
+refs:
+  - url: "https://www.youtube.com/watch?v=An8IM-kPyms"
+    rights: "third-party video; link only, analysis reference"
+    note: "Cursor 2.0 (64 s): text card then real UI per feature, ~18 shots/min, slow push-ins. Our production model for film A."
+  - url: "https://www.youtube.com/watch?v=Mi173xGb0ZA"
+    rights: "third-party video; link only, analysis reference"
+    note: "Raycast 'New Raycast. Coming 2026' (39 s): monochrome, no VO, mono-caps end cards, 3.8% likes/view organic."
+  - url: "https://www.youtube.com/watch?v=UAmKyyZ-b9E"
+    rights: "third-party video; link only, analysis reference"
+    note: "Anthropic 'Introducing Cowork' (69 s): one task told across all features, human interjects mid-run."
+  - url: "https://www.youtube.com/watch?v=fjHtjT7GO1c"
+    rights: "third-party video; link only, analysis reference"
+    note: "Devin (110 s): claim, one unbroken real task with a failure and a fix, proof, invite. Reference for the calm film B."
+  - url: "https://www.youtube.com/watch?v=AJpK3YTTKZ4"
+    rights: "third-party video; link only, analysis reference"
+    note: "Introducing Claude Code (234 s): 'we' voice, real terminal on flat color, failure then fix."
+private_refs: novamotion/refs/launch-skills/launch-film.yaml  # NovaMotion launch-film prompts and X launch videos, private

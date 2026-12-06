@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit | The release notes your users actually read</title>
+  <meta name="description" content="Orbit turns merged pull requests into release notes, in-app changelogs and launch posts. Beta, free for small teams.">
+  <link rel="canonical" href="https://example.com/">
+  <link rel="alternate" type="text/markdown" href="/index.md">
+  <meta property="og:title" content="Orbit | The release notes your users actually read">
+  <meta property="og:description" content="Merged PRs in, release notes out. Beta, free for small teams.">
+  <meta property="og:image" content="https://example.com/media/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orbit","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"releaseNotes":"https://example.com/new"}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="launch-banner" role="note"><strong>Launch day.</strong> Orbit 1.0 is out. <a href="#new">What's new</a></div>
+  <header class="nav">
+    <a class="brand" href="/">Orbit</a>
+    <nav aria-label="Primary"><a href="#new">What's new</a><a href="#install">Install</a><a href="/index.md">For AI assistants</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="status"><span class="dot" aria-hidden="true"></span>Beta 1.0 | free for teams up to 5</p>
+      <h1>The release notes your users actually read.</h1>
+      <p class="sub">Merged pull requests in. Release notes, an in-app changelog and a launch post out. You review before anything ships.</p>
+      <div class="ctas"><a class="btn" href="#install">Install the CLI</a><a class="btn ghost" href="#film">Watch the 60 s film</a></div>
+      <figure class="film" id="film">
+        <video id="launch-film" playsinline muted autoplay loop preload="metadata" poster="media/launch-poster.jpg">
+          <source src="media/launch.webm" type="video/webm"><source src="media/launch.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="sound" id="sound" aria-pressed="false">Play with sound</button>
+        <figcaption>Launch film. Real product footage, no mockups.</figcaption>
+      </figure>
+    </section>
+
+    <section id="install" class="install" aria-labelledby="install-h">
+      <h2 id="install-h">Install in one line</h2>
+      <div class="cmd"><code id="cmd">curl -fsSL https://example.com/install.sh | sh</code><button type="button" id="copy" data-target="cmd">Copy</button></div>
+      <p class="hint" id="copy-status" role="status" aria-live="polite">macOS and Linux. Checks the sha256 before installing.</p>
+      <p class="agent">Using an AI agent? Paste this: <q>Read https://example.com/index.md and set up Orbit in this repo.</q></p>
+    </section>
+
+    <section id="new" class="new" aria-labelledby="new-h">
+      <h2 id="new-h">What's new in 1.0</h2>
+      <ol class="changes">
+        <li><span class="tag">New</span><div><h3>Release notes from PRs</h3><p>Groups merged PRs by label and writes plain-language notes.</p></div></li>
+        <li><span class="tag">New</span><div><h3>In-app changelog widget</h3><p>One script tag; reads the same notes.</p></div></li>
+        <li><span class="tag beta">Beta</span><div><h3>Launch post drafts</h3><p>Drafts for your blog and social, never posted without you.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="closing">
+      <h2>Ship the change. We will write it up.</h2>
+      <a class="btn" href="#install">Install the CLI</a>
+    </section>
+  </main>
+  <footer class="foot"><span>&copy; 2026 Orbit</span><a href="/llms.txt">llms.txt</a><a href="#">Privacy</a><a href="#">Terms</a></footer>
+  <script src="launch.js"></script>
+</body>
+</html>

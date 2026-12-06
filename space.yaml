@@ -1,0 +1,9 @@
+id: launch-skills-public
+title: "Launch skills (public packs)"
+category: build
+category_title: "Build"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the launch-skills space: 3 complete public packs."
+license: MIT
+env: []

@@ -1,0 +1,30 @@
+name: startup-launch-page
+version: 1.0.0
+category: build
+summary: Launch-day page - launch banner, outcome headline, muted autoplay launch film with Play with sound, one-line install with copy, What's new with New/Beta tags, agent-readable twins (index.md, llms.txt, Accept text/markdown middleware), SEO/OG and a verifier.
+needs:
+  env: []
+  tools: [python3, playwright-python, chromium, ffmpeg (optional)]
+tested_with: [claude-opus-5-5]
+license: MIT
+rights: Our own code, copy (fictional demo product "Orbit") and generated placeholder media. refs/ link NovaMotion originals by id.
+public_candidate: true
+status: tested
+routes:
+  - id: static-local
+    cost: local
+    run: python3 -m http.server -d code/site 8080
+    needs: {tools: [python3]}
+    note: "deploy with the cloudflare space (Pages free plan) when ready"
+level: L2
+outcome_id: "startup-launch-page"
+outcome: "Launch-day page - launch banner, outcome headline, muted autoplay launch film with Play with sound, one-line install with copy, What's new with New/Beta tags, agent-readable twins (index.md, llms.txt, Accept text/markdown middleware), SEO/OG and a verifier."
+inputs: "see spec/SPEC.md Steps"
+tools: "python3, playwright-python, chromium, ffmpeg (optional)"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+evidence: "outcome/results.json"
+compatibility: "macOS 15+ (author machine); others untested"
+paid_required: false
+own_route: static-local
+authored_by: agent:content

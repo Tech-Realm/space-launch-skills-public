@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Launch film starter (HyperFrames)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Film look (from our launch research): black/grey canvas, plain grotesk type, mono small-caps labels,
+         real UI windows with a soft shadow, slow 3-6% push-ins, no gradients, no glow. Scene styles live in each
+         compositions/<scene>.html template; palette tokens are shared here. */
+      :root { --ground: #0b0b0b; --panel: #161616; --line: #2a2a2a; --ink: #f2f2f2; --dim: #8a8a8a; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground); }
+    </style>
+  </head>
+  <body>
+    <!-- 18 s, 16:9. Beats: hook 0-3 | thesis card 3-6 | feature beats 6-12 | payoff card 12-15 | end cards 15-18.
+         Add music with <audio id="music" src="assets/music.mp3" data-start="0" data-duration="18" data-volume="0.8"></audio>
+         (licensed track, cut on downbeats: npx hyperframes beats assets/music.mp3). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1920" data-height="1080">
+      <!-- Placeholder music bed (our own synthesized pad, assets/pad.mp3). Swap for a licensed track and cut on its beats. -->
+      <audio id="music" src="assets/pad.mp3" data-start="0" data-duration="18" data-track-index="1" data-volume="0.5"></audio>
+      <div id="scene-hook" data-composition-id="scene-hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="3" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-thesis" data-composition-id="scene-thesis" data-composition-src="compositions/thesis.html" data-start="3" data-duration="3" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-features" data-composition-id="scene-features" data-composition-src="compositions/features.html" data-start="6" data-duration="6" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-payoff" data-composition-id="scene-payoff" data-composition-src="compositions/payoff.html" data-start="12" data-duration="3" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="scene-endcard" data-composition-id="scene-endcard" data-composition-src="compositions/endcard.html" data-start="15" data-duration="3" data-track-index="0" data-width="1920" data-height="1080"></div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

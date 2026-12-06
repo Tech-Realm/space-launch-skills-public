@@ -1,0 +1,10 @@
+[
+  {"expect": "h1"},
+  {"expect": "#film"},
+  {"js": "(() => { const v = document.getElementById('launch-film'); const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; return rm ? v.paused : (!v.paused && v.muted); })()", "name": "film autoplays muted (paused under reduced motion)"},
+  {"click": "#sound"},
+  {"js": "!document.getElementById('launch-film').muted && document.getElementById('sound').getAttribute('aria-pressed') === 'true'", "name": "play with sound unmutes"},
+  {"click": "#copy"},
+  {"js": "document.getElementById('copy-status').textContent.length > 0 && document.getElementById('copy').textContent === 'Copied'", "name": "copy install command feedback"},
+  {"js": "!!document.querySelector('link[rel=alternate][type=\"text/markdown\"]')", "name": "markdown twin advertised"}
+]

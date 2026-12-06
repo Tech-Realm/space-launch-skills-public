@@ -1,0 +1,11 @@
+{
+  "name": "launch-film-starter",
+  "private": true,
+  "scripts": {
+    "check": "npx -y hyperframes@0.10.10 check --json",
+    "lint": "npx -y hyperframes@0.10.10 lint",
+    "snapshot": "npx -y hyperframes@0.10.10 snapshot --at 1.5,4.5,8,11,13.5,16.5",
+    "preview": "npx -y hyperframes@0.10.10 preview",
+    "render": "npx -y hyperframes@0.10.10 render --quality looks --output renders/launch-16x9.mp4"
+  }
+}

@@ -1,0 +1,41 @@
+:root { --bg: #0b0b0b; --fg: #f2f2f2; --muted: #9a9a9a; --line: #262626; --panel: #141414; --accent: #f2f2f2;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font); }
+a { color: inherit; }
+.launch-banner { text-align: center; font-size: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.launch-banner strong { color: var(--fg); }
+.nav { display: flex; align-items: center; gap: 24px; max-width: 1100px; margin: 0 auto; padding: 18px 20px; }
+.brand { font-weight: 700; text-decoration: none; letter-spacing: -.02em; font-size: 18px; }
+.nav nav { display: flex; gap: 18px; margin-left: auto; font-size: 14px; color: var(--muted); }
+.nav nav a { text-decoration: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.hero { padding: 64px 0 48px; text-align: center; }
+.status { display: inline-flex; gap: 8px; align-items: center; font: 13px var(--mono); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+h1 { font-size: clamp(36px, 7vw, 76px); line-height: 1.02; letter-spacing: -.04em; margin: 20px auto 16px; max-width: 15ch; }
+.sub { color: var(--muted); font-size: clamp(17px, 2vw, 20px); max-width: 52ch; margin: 0 auto 28px; }
+.ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 10px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.film { position: relative; margin: 48px 0 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.film figcaption { font-size: 13px; color: var(--muted); padding: 10px 14px; text-align: left; border-top: 1px solid var(--line); }
+.sound { position: absolute; right: 14px; top: 14px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.55); color: var(--fg); font: 500 13px var(--font); cursor: pointer; }
+h2 { font-size: clamp(26px, 4vw, 40px); letter-spacing: -.03em; margin: 0 0 20px; }
+.install, .new, .closing { padding: 72px 0; border-top: 1px solid var(--line); }
+.cmd { display: flex; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 10px 16px; max-width: 640px; }
+.cmd code { font: 14px var(--mono); overflow-x: auto; white-space: nowrap; flex: 1; min-width: 0; }
+.cmd button { flex: none; height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #1d1d1d; color: var(--fg); cursor: pointer; }
+.hint, .agent { color: var(--muted); font-size: 14px; }
+.agent q { color: var(--fg); font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.changes { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.changes li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; }
+.changes h3 { margin: 0 0 4px; font-size: 18px; } .changes p { margin: 0; color: var(--muted); }
+.tag { align-self: start; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; text-align: center; }
+.tag.beta { color: #fbbf24; border-color: #78350f; }
+.closing { text-align: center; }
+.foot { display: flex; gap: 18px; max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.foot span { margin-right: auto; } .foot a { text-decoration: none; }
+@media (max-width: 640px) { .nav nav a:not(:first-child) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .film video { display: none; } .film { aspect-ratio: 16 / 9; background: var(--panel) url("media/launch-poster.jpg") center / cover; } }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>scene-hook</title></head>
+  <body>
+    <template>
+      <style>
+        #root { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--ink, #f2f2f2); font-family: sans-serif; }
+        /* Film look (from our launch research): black/grey canvas, plain grotesk type, mono small-caps labels,
+        real UI windows with a soft shadow, slow 3-6% push-ins, no gradients, no glow. */
+        :root {
+        --ground: #0b0b0b;
+        --panel: #161616;
+        --line: #2a2a2a;
+        --ink: #f2f2f2;
+        --dim: #8a8a8a;
+        --accent: #f2f2f2;
+        --sans: sans-serif;
+        --mono: monospace;
+        }
+        #root .scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+        .card-line { font-size: 72px; font-weight: 600; letter-spacing: -0.03em; text-align: center; max-width: 1400px; line-height: 1.05; }
+        .label { font-family: var(--mono); font-size: 30px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
+        /* Product window: replace .ui with a real screen recording (<video> inside .win-body). */
+        .stage { position: relative; width: 1500px; height: 880px; }
+        .win { position: absolute; inset: 0; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 50px 120px rgba(0, 0, 0, 0.6); overflow: hidden; }
+        .win-bar { height: 44px; display: flex; gap: 10px; align-items: center; padding: 0 18px; border-bottom: 1px solid var(--line); }
+        .win-bar i { width: 13px; height: 13px; border-radius: 50%; background: #333; display: block; }
+        .win-body { position: absolute; inset: 44px 0 0 0; display: grid; grid-template-columns: 300px 1fr; }
+        .side { border-right: 1px solid var(--line); padding: 28px; display: grid; gap: 16px; align-content: start; }
+        .side b { display: block; height: 40px; border-radius: 10px; background: #1f1f1f; }
+        .side b.on { background: #2c2c2c; border: 1px solid #3a3a3a; }
+        .main { padding: 40px; display: grid; gap: 22px; align-content: start; }
+        .row { height: 22px; border-radius: 11px; background: #222; }
+        .row.w60 { width: 60%; } .row.w80 { width: 80%; } .row.w40 { width: 40%; }
+        .reply { margin-top: 18px; padding: 26px; border-radius: 14px; border: 1px solid #3a3a3a; background: #1b1b1b; font-size: 30px; line-height: 1.35; color: var(--ink); max-width: 900px; }
+        .cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+        .cursor svg { display: block; width: 34px; height: 34px; }
+        .cursor span { position: absolute; left: 26px; top: 26px; font-family: var(--sans); font-size: 28px; font-weight: 600; padding: 4px 10px; border-radius: 8px; background: #e5e5e5; color: #111; white-space: nowrap; }
+        .feature-label { position: absolute; left: 0; right: 0; top: 70px; text-align: center; }
+        .end { display: grid; gap: 26px; justify-items: center; }
+        .end .label { color: var(--ink); }
+        .end .url { font-family: var(--mono); font-size: 30px; color: var(--dim); letter-spacing: 0.06em; }
+      </style>
+      <div id="root" data-composition-id="scene-hook" data-width="1920" data-height="1080" data-duration="3">
+        <div id="hook-stage" class="stage">
+          <div class="win">
+            <div class="win-bar"><i></i><i></i><i></i></div>
+            <div class="win-body"><div class="side"><b class="on"></b><b></b><b></b></div><div class="main"><div class="row w60"></div><div class="row w80"></div><div class="row w40"></div></div></div>
+          </div>
+          <div id="hook-cursor" class="cursor"><svg viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#e5e5e5"/></svg><span>Mira</span></div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#hook-stage", { scale: 0.97 }, { scale: 1, duration: 1.2, ease: "power2.out" }, 0); // on screen at frame 0 (thumbnail)
+        tl.fromTo("#hook-cursor", { x: 1600, y: 900 }, { x: 520, y: 260, duration: 1.6, ease: "power2.inOut" }, 0.6);
+        tl.to("#hook-cursor", { scale: 0.85, duration: 0.12, yoyo: true, repeat: 1, ease: "power1.inOut" }, 2.3);
+        window.__timelines["scene-hook"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

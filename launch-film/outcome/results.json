@@ -1,0 +1,87 @@
+{
+  "1.0.0": {
+    "at": "2026-12-06",
+    "cost": {
+      "api_usd": null,
+      "compute_secs_avg": 16.86
+    },
+    "env": "darwin-a8f040c2",
+    "failed": [],
+    "history": [
+      {
+        "at": "2026-12-04T17:59:45",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "hyperframes-local",
+        "run": "r_e821eb402d",
+        "secs": 17.57
+      },
+      {
+        "at": "2026-12-04T17:59:53",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "hyperframes-local",
+        "run": "r_3e7ffed06d",
+        "secs": 8.47
+      },
+      {
+        "at": "2026-12-04T18:00:04",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "hyperframes-local",
+        "run": "r_52a5255ed1",
+        "secs": 10.78
+      },
+      {
+        "at": "2026-12-04T18:12:34",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "hyperframes-local",
+        "run": "r_a9d616d8a0",
+        "secs": 32.13
+      },
+      {
+        "at": "2026-12-04T18:12:56",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "hyperframes-local",
+        "run": "r_5f85862a33",
+        "secs": 21.72
+      },
+      {
+        "at": "2026-12-04T18:13:16",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "hyperframes-local",
+        "run": "r_be05f7e42b",
+        "secs": 20.0
+      },
+      {
+        "at": "2026-12-06T14:54:33",
+        "env": "darwin-a8f040c2",
+        "inputs": "default",
+        "ok": true,
+        "route": "hyperframes-local",
+        "run": "r_adff371212",
+        "secs": 7.35
+      }
+    ],
+    "inputs": "default",
+    "ok": true,
+    "passed": 2,
+    "reliability": {
+      "ok": 7,
+      "total": 7
+    },
+    "route": "hyperframes-local",
+    "run": "r_adff371212",
+    "secs": 7.35,
+    "total": 2
+  }
+}

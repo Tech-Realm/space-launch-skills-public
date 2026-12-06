@@ -1,0 +1,18 @@
+# Run with the pack folder as the working directory. Needs Node 22+, ffmpeg and network for the first npx download.
+checks:
+  - name: subcomposition-wiring
+    description: host slot id == template root id == timeline key; styles inside <template>
+    run: python3 code/check_wiring.py code/film
+    expect_exit: 0
+    expect_regex: "RESULT OK"
+  - name: hyperframes-check-clean
+    description: lint, runtime, layout, contrast, craft and audio audits all pass (overall ok true)
+    run: cd code/film && npx -y hyperframes@0.10.10 check --json 2>/dev/null
+    expect_exit: 0
+    expect_regex: '^\{\s*"ok":\s*true'
+    timeout: 600
+    network: true
+rubric:
+  - Frame 0 shows the product, not an empty background.
+  - Every on-screen line is readable on a phone (>= 28 px at 1080p) and held long enough to read.
+  - All UI in the final render comes from real recordings of the shipped product.
