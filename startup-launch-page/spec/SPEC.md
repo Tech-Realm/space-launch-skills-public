@@ -10,7 +10,7 @@ On launch day, one page that makes the launch obvious and the first action effor
 4. What's new: 3-6 items, each tagged New or Beta. Beta = shipped but not finished; never list unshipped work.
 5. Agent-readable: keep `index.md` ("in brief" first: what, status, price, install, what does not work yet), `llms.txt`, `<link rel="alternate" type="text/markdown">`, and `functions/_middleware.js` (Cloudflare Pages) so `Accept: text/markdown` on / returns the twin. Use a neutral "Detail pages" list, not instructions to the assistant (assistants flag imperative lines as injection).
 6. SEO: title, description, canonical, og:title/description/image (1200x630), JSON-LD SoftwareApplication, sitemap.xml, robots.txt.
-7. Run the outcome checks locally, deploy (cloudflare space: Pages deploy), then run `../tools/verify_launch.py https://<domain> --markdown-twin` against production and note the rollback commit.
+7. Run the outcome checks locally, deploy (cloudflare space: Pages deploy), then run `_shared/tools/verify_launch.py https://<domain> --markdown-twin` against production and note the rollback commit.
 
 ## Edge cases
 - Download not ready at go-live: show "on the way" instead of a dead link; never a 404 on the main CTA.

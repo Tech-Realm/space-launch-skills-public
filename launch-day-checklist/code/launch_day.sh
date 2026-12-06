@@ -11,4 +11,4 @@ if [ -n "${LAUNCH_REPO:-}" ] && [ -d "$LAUNCH_REPO/.git" ]; then
 fi
 TWIN=""
 case "$BASE" in http*) TWIN="--markdown-twin";; esac
-python3 "$HERE/../../tools/verify_launch.py" "$BASE" --paths / "$@" --expect-type /llms.txt=text/plain $TWIN
+python3 "$HERE/../_shared/tools/verify_launch.py" "$BASE" --paths / "$@" --expect-type /llms.txt=text/plain $TWIN

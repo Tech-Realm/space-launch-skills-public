@@ -9,13 +9,13 @@ Recorded by `lp pack check` in the TechRealm sandbox (lp 1.0.7). Re-run it yours
 checks:
   - name: launch-page-renders-and-works
     description: 390px and 1280px (+ reduced motion); film muted autoplay / poster, sound toggle, copy install, markdown twin link, no console errors, no horizontal scroll
-    run: python3 ../tools/check_page.py code/site --expect "h1" --steps outcome/fixtures/steps.json --reduced-motion
+    run: python3 _shared/tools/check_page.py code/site --expect "h1" --steps outcome/fixtures/steps.json --reduced-motion
     expect_exit: 0
     expect_regex: "RESULT OK"
     timeout: 180
   - name: launch-files-complete
     description: all launch paths 200 with the right content types; title/description/og/canonical; llms.txt, index.md, robots, sitemap
-    run: python3 ../tools/verify_launch.py code/site --paths / /media/launch.mp4 /media/launch.webm --expect-type /llms.txt=text/plain /index.md=text/markdown
+    run: python3 _shared/tools/verify_launch.py code/site --paths / /media/launch.mp4 /media/launch.webm --expect-type /llms.txt=text/plain /index.md=text/markdown
     expect_exit: 0
     expect_regex: "RESULT OK"
 rubric:
